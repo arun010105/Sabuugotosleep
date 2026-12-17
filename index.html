@@ -1,146 +1,507 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>For You ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08050b">
+<title>For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(ellipse at center, #241020 0%, #100811 45%, #050407 100%);
+    color: #fff;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 55px 20px 80px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffb4d2;
+    font-size: clamp(30px, 7vw, 48px);
+    text-shadow: 0 0 25px #ff4f9a;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #d9b5ca;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* FLOWER */
+
+.flower-area {
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 30px auto;
+}
+
+.flower {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    animation: sway 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #ff4d9d);
+}
+
+.petal {
+    position: absolute;
+    width: 72px;
+    height: 105px;
+    background: linear-gradient(145deg, #ffd0e5, #ff66a8 55%, #bd2870);
+    border-radius: 50% 50% 42% 42%;
+    left: 59px;
+    top: 2px;
+    transform-origin: 50% 93%;
+    box-shadow: inset -5px -8px 15px #a91e60;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+
+.flower-center {
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    background: radial-gradient(circle, #fff3a6, #ffb52d, #d76c18);
+    border-radius: 50%;
+    top: 74px;
+    left: 74px;
+    box-shadow: 0 0 25px #ffcf56;
+    z-index: 5;
+}
+
+.stem {
+    position: absolute;
+    width: 9px;
+    height: 145px;
+    background: linear-gradient(to right, #175a32, #55bc67, #164725);
+    top: 155px;
+    left: 91px;
+    border-radius: 10px;
+    z-index: -1;
+}
+
+.leaf {
+    position: absolute;
+    width: 62px;
+    height: 28px;
+    background: linear-gradient(120deg, #65cb76, #185c32);
+    border-radius: 100% 0 100% 0;
+    top: 215px;
+    left: 97px;
+    transform: rotate(-20deg);
+}
+
+.leaf.left {
+    left: 38px;
+    transform: rotate(200deg);
+    top: 245px;
+}
+
+@keyframes sway {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(7deg); }
+}
+
+/* MESSAGE */
+
+.counter {
+    font-size: clamp(43px, 12vw, 75px);
+    font-weight: bold;
+    color: #ff8cbd;
+    text-shadow: 0 0 25px #ff398e;
+    margin-top: 25px;
+}
+
+.message {
+    font-size: clamp(17px, 4vw, 23px);
+    line-height: 1.8;
+    color: #f5d6e5;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.highlight {
+    color: #ff91bd;
+    font-style: italic;
+}
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: #ff7aaf;
+    margin: 35px auto;
+    box-shadow: 0 0 15px #ff4c99;
+}
+
+.section-title {
+    font-size: 26px;
+    color: #ffacd0;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #c7a8bb;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* TRANSLATIONS */
+
+.translations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    text-align: left;
+}
+
+.translation {
+    padding: 15px;
+    border: 1px solid rgba(255, 130, 190, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    transition: 0.3s;
+}
+
+.translation:hover {
+    background: rgba(255, 100, 170, 0.13);
+    border-color: #ff82b9;
+    transform: translateY(-3px);
+}
+
+.language {
+    color: #ff9bc6;
+    font-size: 12px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.words {
+    color: #fff0f6;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    margin-top: 55px;
+    color: #ff9bc6;
+    font-size: 18px;
+    line-height: 2;
+}
+
+.signature {
+    color: #fff;
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff78b5;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 40px 15px 60px;
+    }
+
+    .flower-area {
+        transform: scale(.85);
+        margin: 15px auto;
+    }
+
+    .translations {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .translation {
+        padding: 11px;
+    }
+
+    .words {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Your webpage content goes here -->
+<div class="container">
 
-    <script>
-        const loveTranslations = [
-            
-  
-  ['English', 'I love you'],
-  ['Hindi', 'मैं तुमसे प्यार करता हूँ'],
-  ['Nepali', 'म तिमीलाई माया गर्छु'],
-  ['Bengali', 'আমি তোমাকে ভালোবাসি'],
-  ['Tamil', 'நான் உன்னை காதலிக்கிறேன்'],
-  ['Telugu', 'నేను నిన్ను ప్రేమిస్తున్నాను'],
-  ['Gujarati', 'હું તને પ્રેમ કરું છું'],
-  ['Punjabi', 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],
-  ['Marathi', 'मी तुझ्यावर प्रेम करतो'],
-  ['Malayalam', 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],
-  ['Odia', 'ମୁଁ ତୁମକୁ ଭଲ ପାଏ'],
-  ['Assamese', 'মই তোমাক ভাল পাওঁ'],
-  ['Urdu', 'میں تم سے محبت کرتا ہوں'],
-  ['Sanskrit', 'त्वाम् अहं प्रेम करोमि'],
-  ['Maithili', 'हम अहाँ सँ प्रेम करैत छी'],
-  ['Bhojpuri', 'हम तोहरा से प्यार करीले'],
+    <h1>For You ❤️</h1>
+    <p class="subtitle">A LITTLE FLOWER, A MILLION FEELINGS</p>
 
-  ['Spanish', 'Te amo'],
-  ['French', 'Je t’aime'],
-  ['German', 'Ich liebe dich'],
-  ['Italian', 'Ti amo'],
-  ['Portuguese', 'Eu te amo'],
-  ['Dutch', 'Ik hou van jou'],
-  ['Afrikaans', 'Ek is lief vir jou'],
-  ['Swedish', 'Jag älskar dig'],
-  ['Norwegian', 'Jeg elsker deg'],
-  ['Danish', 'Jeg elsker dig'],
-  ['Icelandic', 'Ég elska þig'],
-  ['Finnish', 'Rakastan sinua'],
-  ['Estonian', 'Ma armastan sind'],
-  ['Latvian', 'Es tevi mīlu'],
-  ['Lithuanian', 'Aš tave myliu'],
-  ['Polish', 'Kocham cię'],
-  ['Czech', 'Miluji tě'],
-  ['Slovak', 'Ľúbim ťa'],
-  ['Slovenian', 'Ljubim te'],
-  ['Croatian', 'Volim te'],
-  ['Serbian', 'Волим те'],
-  ['Bosnian', 'Volim te'],
-  ['Macedonian', 'Те сакам'],
-  ['Bulgarian', 'Обичам те'],
-  ['Romanian', 'Te iubesc'],
-  ['Hungarian', 'Szeretlek'],
-  ['Greek', 'Σ’ αγαπώ'],
-  ['Albanian', 'Të dua'],
-  ['Russian', 'Я тебя люблю'],
-  ['Ukrainian', 'Я тебе кохаю'],
-  ['Belarusian', 'Я цябе кахаю'],
-  ['Armenian', 'Ես քեզ սիրում եմ'],
-  ['Georgian', 'მიყვარხარ'],
-  ['Turkish', 'Seni seviyorum'],
-  ['Azerbaijani', 'Mən səni sevirəm'],
-  ['Uzbek', 'Men seni sevaman'],
-  ['Kazakh', 'Мен сені сүйемін'],
-  ['Kyrgyz', 'Мен сени сүйөм'],
-  ['Mongolian', 'Би чамд хайртай'],
+    <div class="flower-area">
+        <div class="flower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="flower-center"></div>
+            <div class="stem"></div>
+            <div class="leaf"></div>
+            <div class="leaf left"></div>
+        </div>
+    </div>
 
-  ['Arabic', 'أحبك'],
-  ['Hebrew', 'אני אוהב אותך'],
-  ['Persian', 'دوستت دارم'],
-  ['Kurdish', 'Ez te hez dikim'],
-  ['Pashto', 'زه تا سره مینه لرم'],
-  ['Tajik', 'Ман туро дӯст медорам'],
+    <div class="counter">22,000</div>
 
-  ['Chinese (Mandarin)', '我爱你'],
-  ['Japanese', '愛してる'],
-  ['Korean', '사랑해'],
-  ['Vietnamese', 'Anh yêu em'],
-  ['Thai', 'ฉันรักคุณ'],
-  ['Lao', 'ຂ້ອຍຮັກເຈົ້າ'],
-  ['Khmer', 'ខ្ញុំស្រឡាញ់អ្នក'],
-  ['Burmese', 'မင်းကိုချစ်တယ်'],
-  ['Indonesian', 'Aku cinta kamu'],
-  ['Malay', 'Saya cintakan awak'],
-  ['Filipino', 'Mahal kita'],
-  ['Javanese', 'Aku tresna karo kowe'],
-  ['Sundanese', 'Abdi bogoh ka anjeun'],
-  ['Hawaiian', 'Aloha wau iā ʻoe'],
-  ['Maori', 'Kei te aroha ahau ki a koe'],
-  ['Samoan', 'Ou te alofa ia te oe'],
-  ['Tongan', 'ʻOku ou ʻofa atu kiate koe'],
-  ['Fijian', 'Au domoni iko'],
-  ['Tahitian', 'Ua here vau ia oe'],
+    <p class="message">
+        I wrote <span class="highlight">"I love you"</span>
+        22,000 times at 2am.<br>
+        And somehow, it still doesn't feel like enough.
+    </p>
 
-  ['Swahili', 'Nakupenda'],
-  ['Amharic', 'እወድሃለሁ'],
-  ['Somali', 'Waan ku jeclahay'],
-  ['Yoruba', 'Mo nífẹ̀ẹ́ rẹ'],
-  ['Igbo', 'A hụrụ m gị n’anya'],
-  ['Zulu', 'Ngiyakuthanda'],
-  ['Xhosa', 'Ndiyakuthanda'],
-  ['Shona', 'Ndinokuda'],
-  ['Kinyarwanda', 'Ndagukunda'],
-  ['Kirundi', 'Ndagukunda'],
-  ['Hausa', 'Ina son ka'],
-  ['Oromo', 'Sin jaalladha'],
-  ['Malagasy', 'Tiako ianao'],
-  ['Sesotho', 'Kea u rata'],
-  ['Setswana', 'Ke a go rata'],
-  ['Lingala', 'Nalingi yo'],
+    <div class="divider"></div>
 
-  ['Irish', 'Tá grá agam duit'],
-  ['Scottish Gaelic', 'Tha gaol agam ort'],
-  ['Welsh', 'Rwy’n dy garu di'],
-  ['Breton', 'Da garout a ran'],
-  ['Basque', 'Maite zaitut'],
-  ['Catalan', 'T’estimo'],
-  ['Galician', 'Quérote'],
-  ['Luxembourgish', 'Ech hunn dech gär'],
-  ['Yiddish', 'איך האָב דיך ליב'],
-  ['Maltese', 'Inħobbok'],
-  ['Latin', 'Te amo'],
-  ['Esperanto', 'Mi amas vin'],
-  ['Haitian Creole', 'Mwen renmen ou'],
-  ['Quechua', 'Kuyayki'],
-  ['Guarani', 'Rohayhu'],
-  ['Greenlandic', 'Asavakkit'],
-  ['Tibetan', 'ང་ཁྱེད་རང་ལ་དགའ།'],
-  ['Dzongkha', 'Nga che lu ga'],
-  ['Uyghur', 'مەن سېنى سۆيىمەن'],
-  ['Tatar', 'Мин сине яратам'],
-  ['Turkmen', 'Men seni söýýärin'],
-  ['Chuvash', 'Эпĕ сана юрататăп'],
-  ['Romansh', 'Jau t’am'],
-  ['Sicilian', 'Ti amu']
-      ];
+    <h2 class="section-title">120 Languages. One Feeling. ❤️</h2>
+
+    <p class="section-subtitle">
+        Different words, different languages,<br>
+        but every single one means the same thing.
+    </p>
+
+    <div class="translations" id="translations"></div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        No language is enough to explain<br>
+        how much you mean to me.
+        <div class="signature">I love you ❤️</div>
+    </div>
+
+</div>
+
+<script>
+const loveTranslations = [
+    ['English', 'I love you'],
+    ['Hindi', 'मैं तुमसे प्यार करता हूँ'],
+    ['Nepali', 'म तिमीलाई माया गर्छु'],
+    ['Bengali', 'আমি তোমাকে ভালোবাসি'],
+    ['Tamil', 'நான் உன்னை காதலிக்கிறேன்'],
+    ['Telugu', 'నేను నిన్ను ప్రేమిస్తున్నాను'],
+    ['Gujarati', 'હું તને પ્રેમ કરું છું'],
+    ['Punjabi', 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],
+    ['Marathi', 'मी तुझ्यावर प्रेम करतो'],
+    ['Malayalam', 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],
+    ['Odia', 'ମୁଁ ତୁମକୁ ଭଲ ପାଏ'],
+    ['Assamese', 'মই তোমাক ভাল পাওঁ'],
+    ['Urdu', 'میں تم سے محبت کرتا ہوں'],
+    ['Sanskrit', 'त्वाम् अहं प्रेम करोमि'],
+    ['Maithili', 'हम अहाँ सँ प्रेम करैत छी'],
+    ['Bhojpuri', 'हम तोहरा से प्यार करीले'],
+
+    ['Spanish', 'Te amo'],
+    ['French', 'Je t’aime'],
+    ['German', 'Ich liebe dich'],
+    ['Italian', 'Ti amo'],
+    ['Portuguese', 'Eu te amo'],
+    ['Dutch', 'Ik hou van jou'],
+    ['Afrikaans', 'Ek is lief vir jou'],
+    ['Swedish', 'Jag älskar dig'],
+    ['Norwegian', 'Jeg elsker deg'],
+    ['Danish', 'Jeg elsker dig'],
+    ['Icelandic', 'Ég elska þig'],
+    ['Finnish', 'Rakastan sinua'],
+    ['Estonian', 'Ma armastan sind'],
+    ['Latvian', 'Es tevi mīlu'],
+    ['Lithuanian', 'Aš tave myliu'],
+    ['Polish', 'Kocham cię'],
+    ['Czech', 'Miluji tě'],
+    ['Slovak', 'Ľúbim ťa'],
+    ['Slovenian', 'Ljubim te'],
+    ['Croatian', 'Volim te'],
+    ['Serbian', 'Волим те'],
+    ['Bosnian', 'Volim te'],
+    ['Macedonian', 'Те сакам'],
+    ['Bulgarian', 'Обичам те'],
+    ['Romanian', 'Te iubesc'],
+    ['Hungarian', 'Szeretlek'],
+    ['Greek', 'Σ’ αγαπώ'],
+    ['Albanian', 'Të dua'],
+    ['Russian', 'Я тебя люблю'],
+    ['Ukrainian', 'Я тебе кохаю'],
+    ['Belarusian', 'Я цябе кахаю'],
+    ['Armenian', 'Ես քեզ սիրում եմ'],
+    ['Georgian', 'მიყვარხარ'],
+    ['Turkish', 'Seni seviyorum'],
+    ['Azerbaijani', 'Mən səni sevirəm'],
+    ['Uzbek', 'Men seni sevaman'],
+    ['Kazakh', 'Мен сені сүйемін'],
+    ['Kyrgyz', 'Мен сени сүйөм'],
+    ['Mongolian', 'Би чамд хайртай'],
+
+    ['Arabic', 'أحبك'],
+    ['Hebrew', 'אני אוהב אותך'],
+    ['Persian', 'دوستت دارم'],
+    ['Kurdish', 'Ez te hez dikim'],
+    ['Pashto', 'زه تا سره مینه لرم'],
+    ['Tajik', 'Ман туро дӯст медорам'],
+
+    ['Chinese (Mandarin)', '我爱你'],
+    ['Japanese', '愛してる'],
+    ['Korean', '사랑해'],
+    ['Vietnamese', 'Anh yêu em'],
+    ['Thai', 'ฉันรักคุณ'],
+    ['Lao', 'ຂ້ອຍຮັກເຈົ້າ'],
+    ['Khmer', 'ខ្ញុំស្រឡាញ់អ្នក'],
+    ['Burmese', 'မင်းကိုချစ်တယ်'],
+    ['Indonesian', 'Aku cinta kamu'],
+    ['Malay', 'Saya cintakan awak'],
+    ['Filipino', 'Mahal kita'],
+    ['Javanese', 'Aku tresna karo kowe'],
+    ['Sundanese', 'Abdi bogoh ka anjeun'],
+    ['Hawaiian', 'Aloha wau iā ʻoe'],
+    ['Maori', 'Kei te aroha ahau ki a koe'],
+    ['Samoan', 'Ou te alofa ia te oe'],
+    ['Tongan', 'ʻOku ou ʻofa atu kiate koe'],
+    ['Fijian', 'Au domoni iko'],
+    ['Tahitian', 'Ua here vau ia oe'],
+
+    ['Swahili', 'Nakupenda'],
+    ['Amharic', 'እወድሃለሁ'],
+    ['Somali', 'Waan ku jeclahay'],
+    ['Yoruba', 'Mo nífẹ̀ẹ́ rẹ'],
+    ['Igbo', 'A hụrụ m gị n’anya'],
+    ['Zulu', 'Ngiyakuthanda'],
+    ['Xhosa', 'Ndiyakuthanda'],
+    ['Shona', 'Ndinokuda'],
+    ['Kinyarwanda', 'Ndagukunda'],
+    ['Kirundi', 'Ndagukunda'],
+    ['Hausa', 'Ina son ka'],
+    ['Oromo', 'Sin jaalladha'],
+    ['Malagasy', 'Tiako ianao'],
+    ['Sesotho', 'Kea u rata'],
+    ['Setswana', 'Ke a go rata'],
+    ['Lingala', 'Nalingi yo'],
+
+    ['Irish', 'Tá grá agam duit'],
+    ['Scottish Gaelic', 'Tha gaol agam ort'],
+    ['Welsh', 'Rwy’n dy garu di'],
+    ['Breton', 'Da garout a ran'],
+    ['Basque', 'Maite zaitut'],
+    ['Catalan', 'T’estimo'],
+    ['Galician', 'Quérote'],
+    ['Luxembourgish', 'Ech hunn dech gär'],
+    ['Yiddish', 'איך האָב דיך ליב'],
+    ['Maltese', 'Inħobbok'],
+    ['Latin', 'Te amo'],
+    ['Esperanto', 'Mi amas vin'],
+    ['Haitian Creole', 'Mwen renmen ou'],
+    ['Quechua', 'Kuyayki'],
+    ['Guarani', 'Rohayhu'],
+    ['Greenlandic', 'Asavakkit'],
+    ['Tibetan', 'ང་ཁྱེད་རང་ལ་དགའ།'],
+    ['Dzongkha', 'Nga che lu ga'],
+    ['Uyghur', 'مەن سېنى سۆيىمەن'],
+    ['Tatar', 'Мин сине яратам'],
+    ['Turkmen', 'Men seni söýýärin'],
+    ['Chuvash', 'Эпĕ сана юрататăп'],
+    ['Romansh', 'Jau t’am'],
+    ['Sicilian', 'Ti amu']
+];
+
+// DISPLAY ALL TRANSLATIONS
+
+const translationsContainer =
+    document.getElementById('translations');
+
+loveTranslations.forEach(([language, words]) => {
+    const card = document.createElement('div');
+    card.className = 'translation';
+
+    const lang = document.createElement('div');
+    lang.className = 'language';
+    lang.textContent = language;
+
+    const text = document.createElement('div');
+    text.className = 'words';
+    text.textContent = words;
+
+    card.appendChild(lang);
+    card.appendChild(text);
+    translationsContainer.appendChild(card);
+});
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['♥', '♡', '❤', '💕'][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize =
+        (12 + Math.random() * 22) + 'px';
+
+    const duration = 5 + Math.random() * 5;
+    heart.style.animationDuration = duration + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+
+setInterval(createHeart, 450);
 
 // 120 lines. one flower. go to sleep.
- </script>
+</script>
 
 </body>
 </html>
-      
